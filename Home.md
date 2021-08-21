@@ -5,7 +5,7 @@
 	 	 	 	
 Table of Contents:
 
-Module 1: Homepage	2
+Module 1: Homepage	2 <br>
 Module 2: Nav Bar	2
 Module 3: Search Page	2
 Module 4: Wiki Posts (Subject, Problem, Idea, and Proposal)	3
