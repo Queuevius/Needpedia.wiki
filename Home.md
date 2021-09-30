@@ -17,6 +17,7 @@ Module 9: Time Bank	5 <br>
 Module 10: Messages	5 <br>
 Module 11: Notifications	6 <br>
 Module 12: Connections and Friend Requests	6 <br>
+Module 13: Comments and Replies                6 <br>
 Other Important Gems used:	6 <br>
 Deployment Details	6 <br>
 
@@ -166,6 +167,8 @@ Different types of notifications are shown on different events, for example when
 Module 12: Connections and Friend Requests <br>
 Users can connect with each other via the “Friends” feature of the platform, the related models are connection.rb and connection_request.rb, the controller can be found here.
 
+Module 13: Comments and Replies <br>
+Users will be able to add comments on other user posts for that he must be login. Each comment can have multiple replies and if the comment is changed all their repliers will be notified regarding that comment change. By this way each replier can know is the comment still related to on which they replied. Also users are able to Edit and delete their comments and replies and they can also mark other audience comments and replies as flagged. Admin will have all access to view which user flag which comment and the reason for flagging. On each comment and reply a user will be notified that his comment is being replied by user. Also if a user try to delete comment it will be soft deleted from system for which we are mainlining status column in table **comments**. For replies we are using self relation with comments and parent_id for referencing. Comment that have parent_id is replies to comment with that parent_id. <br>
 
 Other Important Gems used: <br>
 Public_activity: it is used to track the activity that is shown on the feed page <br>
