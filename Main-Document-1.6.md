@@ -215,7 +215,7 @@ The controllers for handling actions on the Master Admin panel are [here](https:
 If something forces you to take Needpedia down there is an option in the admin and master admin Settings section by name `Nuclear Note` Once activated, it simply loads the message for anyone trying to visit the site instead of loading anything else.
 
 <h3>Module 18: User Feedback</h3>
-User will have the ability to provide feedback to Needpedia. For that we created <b>Feedbacks</b> table in database, User can go to his profile setting (/users/edit) and can provide feedback by submitting the form. Admin/Master Admin can view the user feed back in Admin / Master Admin Panel.
+Users will have the ability to provide feedback to Needpedia. For that we created a Feedbacks table in the database, User can go to his profile setting (/users/edit) and can provide feedback by submitting the form. Admin/Master Admin can view the user feedback in the Admin / Master Admin Panel. 
 
 <h3>Other Important Gems used:</h3>
 
