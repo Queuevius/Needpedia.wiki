@@ -1,9 +1,9 @@
-[Document](https://docs.google.com/document/d/1I8r55bufq-oT_5jf5otkucac9rpgK5Wz6gFIFTizYNI/edit?usp=sharing)
-<h2>NeedPedia Documentation</h2>
+**           Needpedia Documentation Overview**
+
+# NeedPedia Documentation
 
 
-<h3>Module 1: Homepage</h3>
-
+## Module 1: Homepage
 
 	The home page of needpedia contains a search for posts and users, an intro video and a “how to section”.
 
@@ -24,19 +24,19 @@ The search function would find both the posts and users based on the provided qu
 
 
 
-<h3>Module 2: Nav Bar</h3>
 
+## Module 2: Nav Bar
 
 The navbar template is [_navbar.html.erb](https://github.com/Queuevius/Needpedia2/blob/master/app/views/shared/_navbar.html.erb).
 
-<h3>Module 3: Search Page</h3>
 
+## Module 3: Search Page
 
 For search the [ransack](https://github.com/activerecord-hackery/ransack) gem is used. The search form is submitted to [search_result](https://github.com/Queuevius/Needpedia2/blob/master/app/controllers/posts_controller.rb#L178) action. The template for the search on Homepage is[ _search.html.erb](https://github.com/Queuevius/Needpedia2/blob/master/app/views/home/_search.html.erb). \
 The search function would find both the posts and users based on the provided query parameters. Service classes are used to lift the heavy weight of finding records in DB. for users filtering [user_search_service.rb](https://github.com/Queuevius/Needpedia2/blob/master/app/services/user_search_service.rb) and for filtering posts records the [post_search_service.rb](https://github.com/Queuevius/Needpedia2/blob/master/app/services/post_search_service.rb) is used.
 
-<h3>Module 4: Wiki Posts (Subject, Problem, Idea, and Proposal)</h3>
 
+## Module 4: Wiki Posts (Subject, Problem, Idea, and Proposal)
 
 Posts are the fundamental part of Needpedia, there are 4 primary types of post and 2 secondary types of posts. The Primary post are:
 
@@ -76,23 +76,23 @@ Further, posts can have many [likes](https://github.com/Queuevius/Needpedia2/blo
  \
 Here is the link for the [post_controller.rb](https://github.com/Queuevius/Needpedia2/blob/master/app/controllers/posts_controller.rb) and its related views can be found [here](https://github.com/Queuevius/Needpedia2/tree/master/app/views/posts) 
 
-<h3> \
-Module 5: User Accounts</h3>
 
+##  \
+Module 5: User Accounts
 
 The model for users is [user.rb](https://github.com/Queuevius/Needpedia2/blob/master/app/models/user.rb). We use the [devise](https://github.com/heartcombo/devise) gem for authentication. Any profile info is saved on this table.
 
 [profile_controller.rb](https://github.com/Queuevius/Needpedia2/blob/master/app/controllers/profile_controller.rb) is used to update user profile related data, and to navigate through different pages on the wall page.
 
-<h3>Module 6: Admin Accounts</h3>
 
+## Module 6: Admin Accounts
 
 In the users table, there is a field named _admin, _when this is true, the user is thought to be admin. We use [administrate](https://github.com/thoughtbot/administrate) gem for handling the admin section. Admin can see/manage the Post Tokens, Tokens ans debates, Connections, User gigs, Flags, Comments, Gigs, Posts, Users and Notifications on Needpedia. Please go through the documentation of administrate gem to know more about the gem. \
  \
 The controllers for handling actions on the Admin panel are [here](https://github.com/Queuevius/Needpedia2/tree/master/app/controllers/admin), mainly this section is used when custom functions are required, otherwise everything else can be achieved by the gem’s configurations for models. [dashboards](https://github.com/Queuevius/Needpedia2/tree/master/app) are used for handling CRUD operations on models.
 
-<h3>Module 7: Token system</h3>
 
+## Module 7: Token system
 
 Tokens are clickable links that can be added to any post text when editing it. The model used for the tokens is [post_token.rb](https://github.com/Queuevius/Needpedia2/blob/master/app/models/post_token.rb). As a common practise a post_token_type field is used to differentiate between tokens while using a common table/model for the tokens.There are three types of tokens: \
 
@@ -120,9 +120,9 @@ The controller used for tokens is [post_tokens_controller.rb](https://github.com
 
 We use [summernote](https://summernote.org/) as our WYSIWYG editor.
 
-<h3> \
-Module 9: Time Bank</h3>
 
+##  \
+Module 9: Time Bank
 
 The related models used for Time banks are: \
 
@@ -157,8 +157,8 @@ The [transaction.rb](https://github.com/Queuevius/Needpedia2/blob/master/app/mod
     The [transactions_controller.rb](https://github.com/Queuevius/Needpedia2/blob/master/app/controllers/transactions_controller.rb) is responsible for CRUD operation of the transactions.
 
 
-<h3>Module 10: Messages</h3>
 
+## Module 10: Messages
 
 Users can use the chat system to communicate and engage with each other on the platform. The related models are: \
 [conversation.rb](https://github.com/Queuevius/Needpedia2/blob/master/app/models/conversation.rb) and [message.rb](https://github.com/Queuevius/Needpedia2/blob/master/app/models/message.rb), usually a conversation record is created for two users and then messages are associated with that conversation record. \
@@ -167,8 +167,8 @@ To provide real time messaging experience, action cable is used for it, which us
 
 The [conversations_controller.rb](https://github.com/Queuevius/Needpedia2/blob/master/app/controllers/conversations_controller.rb) is used for CRUD on conversations and for handling messages, the [messages_controller.rb](https://github.com/Queuevius/Needpedia2/blob/master/app/controllers/messages_controller.rb) is used.
 
-<h3>Module 11: Notifications</h3>
 
+## Module 11: Notifications
 
 Different types of notifications are shown on different events, for example when a user receives a new message, when their post is edited and so on. The model for notifications is [notification.rb](https://github.com/Queuevius/Needpedia2/blob/master/app/models/notification.rb), its related view files are in the [notifications](https://github.com/Queuevius/Needpedia2/tree/master/app/views/notifications) folder.
 
@@ -185,40 +185,42 @@ Here are some of the notifications that are working currently:
 7. If you're tracking a post and someone creates a new layer to it.
 8. If someone added you as a friend.
 
-<h3>Module 12: Connections and Friend Requests</h3>
 
+## Module 12: Connections and Friend Requests
 
 Users can connect with each other via the “Friends” feature of the platform, the related models are [connection.rb](https://github.com/Queuevius/Needpedia2/blob/master/app/models/connection.rb) and [connection_request.rb](https://github.com/Queuevius/Needpedia2/blob/master/app/models/connection_request.rb), the controller can be found [here](https://github.com/Queuevius/Needpedia2/blob/master/app/controllers/connection_requests_controller.rb).
 
 Module 13: Comments and Replies
 
-Users will be able to add comments on other user posts for that he must be login. Each comment can have multiple replies and if the comment is changed all their repliers will be notified regarding that comment change. By this way each replier can know if the comment is still related to on which they replied. Also users are able to Edit and delete their comments and replies and they can also mark other audience comments and replies as flagged. Admin will have all access to view which user flag which comment and the reason for flagging. On each comment and reply a user will be notified that his comment is being replied by the user. Also if a user tries to delete a comment it will be soft deleted from the system for which we are mainlining the status column in table **comments**. For replies we are using self relation with comments and parent_id for referencing. Comments that have parent_id are replies to comments with that parent_id. 
+Users will be able to add comments on other user posts for that he must be login. Each comment can have multiple replies and if the comment is changed all their repliers will be notified regarding that comment change. By this way each replier can know if the comment is still related to on which they replied. Also users are able to Edit and delete their comments and replies and they can also mark other audience comments and replies as flagged. Admin will have all access to view which user flag which comment and the reason for flagging. On each comment and reply a user will be notified that his comment is being replied by the user. Also if a user tries to delete a comment it will be soft deleted from the system for which we are mainlining the status column in table **comments**. For replies we are using self relation with comments and **parent_id** for referencing. Comments that have **parent_id** are replies to comments with that **parent_id**. The related models are [comment.rb](https://github.com/Queuevius/Needpedia2/blob/master/app/models/comment.rb) and controllers used for this are [comments_controller.rb](https://github.com/Queuevius/Needpedia/blob/master/app/controllers/comments_controller.rb), its related view files are located here [comments](https://github.com/Queuevius/Needpedia/tree/master/app/views/comments) (this also include the **_reply_form.html.erb** and **reply.html.erb **for replies). 
 
 Module 14: Have and Want Posts
 
-Users can create have and want posts, on each user profile there are options for **Have** and **Want** posts by clicking those there will be posts listing for **Have** and **Want** respectively. For Have and Want posts we are using the same post model with post_type `have` and `want`. Each post in the **Have** and **Want** section will have the ability to edit, delete and also comment like on other posts.
+Users can create have and want posts, on each user profile there are options for **Have** and **Want** posts (on the left sidebar [_sidebar.rb](https://github.com/Queuevius/Needpedia/blob/master/app/views/shared/_sidebar.html.erb)) by clicking those there will be posts listing for **Have** and **Want** respectively. For Have and Want posts we are using the same post model [post.rb](https://github.com/Queuevius/Needpedia/blob/master/app/models/post.rb) with post_type **`have`** and **`want`**. Each post in the **Have** and **Want** section will have the ability to edit, delete and also comment like on other posts. We are using the existing post code structure for this. The related models are [post.rb](https://github.com/Queuevius/Needpedia/blob/master/app/models/post.rb) and controllers used for this are [posts_controller.rb](https://github.com/Queuevius/Needpedia/blob/master/app/controllers/posts_controller.rb), its related view files are located here [posts](https://github.com/Queuevius/Needpedia/tree/master/app/views/posts).When we click on **`Create Have Post`** it calls the controller action `**new` **and initialize the post form with post_type ‘have’ or ‘want’, same on create/update and destroy it calls the create, update and destroy action respectively.
 
 Module 15: Freeze Accounts and Posts
 
-Admin has the ability to freeze accounts activity (e.g Sign in, Sign up) also he can disable activity on posts (e.g Post creation, Post updation). For this we are maintaining a table named **Settings **in the database that will handle this.
-
-<h3>Module 16: Master Admin Accounts</h3>
+Admin has the ability to freeze accounts activity (e.g Sign in, Sign up) also he can disable activity on posts (e.g Post creation, Post updation). For this we are maintaining a table named **Settings **in the database that will handle this. The model for setting can be found here [setting.rb](https://github.com/Queuevius/Needpedia/blob/master/app/models/setting.rb). Here are the files that are initializing **settings** to show in master admin [settings_controller.rb](https://github.com/Queuevius/Needpedia/blob/master/app/controllers/master_admin/settings_controller.rb) and [setting_dashboard.rb](https://github.com/Queuevius/Needpedia/blob/master/app/dashboards/setting_dashboard.rb) and for admin panel [settings_controller.rb](https://github.com/Queuevius/Needpedia/blob/master/app/controllers/admin/settings_controller.rb) and [setting_dashboard.rb](https://github.com/Queuevius/Needpedia/blob/master/app/dashboards/setting_dashboard.rb).
 
 
-In the users table, there is a field named _master_admin, _when this is true, the user is thought to be admin. We use [administrate](https://github.com/thoughtbot/administrate) gem for handling the admin section. Master Admin can see/manage everything on this Needpedia. Please go through the documentation of administrate gem to know more about the gem. \
+## Module 16: Master Admin Accounts
+
+In the users table, there is a field named _master_admin, _when this is true, the user is thought to be master admin. We use [administrate](https://github.com/thoughtbot/administrate) gem for handling the master admin section. Master Admin can see/manage everything on this Needpedia. Please go through the documentation of administrate gem to know more about the gem. \
  \
 The controllers for handling actions on the Master Admin panel are [here](https://github.com/Queuevius/Needpedia2/tree/master/app/controllers/master_admin), mainly this section is used when custom functions are required, otherwise everything else can be achieved by the gem’s configurations for models. [dashboards](https://github.com/Queuevius/Needpedia2/tree/master/app) are used for handling CRUD operations on models.
 
-<h3>Module 17: Nuclear Note</h3>
+
+## Module 17: Nuclear Note
+
+If something forces you to take Needpedia down there is an option in the admin and master admin Settings section by name `Nuclear Note` Once activated, it simply loads the message for anyone trying to visit the site instead of loading anything else. The controller used for this is [nuclear_note_controller.rb](https://github.com/Queuevius/Needpedia/blob/master/app/controllers/nuclear_note_controller.rb). We added a `**nuclear_note**` column in our settings table in the database that turns on and off this behaviour. We have a function named **`check_nuclear_note` **[application_controller.rb](https://github.com/Queuevius/Needpedia/blob/master/app/controllers/application_controller.rb)** **that checks with each request that this nuclear note option is on/off and if it's on it redirects to [nuclear_note_controller.rb](https://github.com/Queuevius/Needpedia/blob/master/app/controllers/nuclear_note_controller.rb) index action that shows the page by rendering [nuclear_note_view](https://github.com/Queuevius/Needpedia/blob/master/app/views/nuclear_note/index.html.erb).
 
 
-If something forces you to take Needpedia down there is an option in the admin and master admin Settings section by name `Nuclear Note` Once activated, it simply loads the message for anyone trying to visit the site instead of loading anything else.
+## Module 17: User Feedback
 
-<h3>Module 18: User Feedback</h3>
-Users will have the ability to provide feedback to Needpedia. For that we created a Feedbacks table in the database, User can go to his profile setting (/users/edit) and can provide feedback by submitting the form. Admin/Master Admin can view the user feedback in the Admin / Master Admin Panel. 
+Users will have the ability to provide feedback to Needpedia. For that we created a Feedbacks table in the database, User can go to his profile setting (/users/edit) and can provide feedback by submitting the form. Admin/Master Admin can view the user feedback in the Admin / Master Admin Panel. The related models for these are [feedback_question_option.rb](https://github.com/Queuevius/Needpedia/blob/master/app/models/feedback_question_option.rb), [feedback_question.rb](https://github.com/Queuevius/Needpedia/blob/master/app/models/feedback_question.rb), [feedback_response.rb](https://github.com/Queuevius/Needpedia/blob/master/app/models/feedback_response.rb), [feedback.rb](https://github.com/Queuevius/Needpedia/blob/master/app/models/feedback.rb). We are pre populating questions and responses for each question for that **feedback_question** and **feedback_question_option** model used. A rake task is added in [populate_feedback_data](https://github.com/Queuevius/Needpedia/blob/master/lib/tasks/populate_feedback_data.rake) for data populating initially. Each feedback has many responses by the user that are stored in the **feedback_responses** table. The controller used for feedback action is [feedbacks_controller](https://github.com/Queuevius/Needpedia/blob/master/app/controllers/feedbacks_controller.rb) and views are located at [feedbacks](https://github.com/Queuevius/Needpedia/tree/master/app/views/https://github.com/Queuevius/Needpedia/tree/master/app/views/feedbacks).
 
-<h3>Other Important Gems used:</h3>
 
+## Other Important Gems used:
 
 
 
@@ -227,8 +229,8 @@ Users will have the ability to provide feedback to Needpedia. For that we create
 3. [Capistrano](https://github.com/capistrano/capistrano):   for deployments
 4. [Letter_opener](https://github.com/ryanb/letter_opener): for emails of development
 
-<h3>Deployment Details</h3>
 
+## Deployment Details
 
 The server used for Needpedia production is on AWS, you need to be authorized and must have a .pem file to access the production server. We use passengers with ngnix on production.
 
