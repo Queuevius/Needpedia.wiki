@@ -1,12 +1,9 @@
-**           Needpedia Documentation Overview**
-
 # NeedPedia Documentation
 
 
 ## Module 1: Homepage
 
-	The home page of needpedia contains a search for posts and users, an intro video and a “how to section”.
-
+The home page of needpedia contains a search for posts and users, an intro video and a "how to section".
 The template file can be found [here](https://github.com/Queuevius/Needpedia2/blob/master/app/views/home/index.html.erb) and its controller action is [here](https://github.com/Queuevius/Needpedia2/blob/master/app/controllers/home_controller.rb#L3)
 
 
