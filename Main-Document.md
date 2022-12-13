@@ -72,8 +72,22 @@ There are also Private posts and Curated posts, Private posts are as its name ex
 
 Further, posts can have many [likes](https://github.com/Queuevius/Needpedia2/blob/master/app/models/like.rb), [flags](https://github.com/Queuevius/Needpedia2/blob/master/app/models/flag.rb), [shares](https://github.com/Queuevius/Needpedia2/blob/master/app/models/share.rb), [comments](https://github.com/Queuevius/Needpedia2/blob/master/app/models/comment.rb), [ratings](https://github.com/Queuevius/Needpedia2/blob/master/app/models/rating.rb) \
  \
-Here is the link for the [post_controller.rb](https://github.com/Queuevius/Needpedia2/blob/master/app/controllers/posts_controller.rb) and its related views can be found [here](https://github.com/Queuevius/Needpedia2/tree/master/app/views/posts) 
+Here is the link for the [post_controller.rb](https://github.com/Queuevius/Needpedia2/blob/master/app/controllers/posts_controller.rb) and its related views can be found [here](https://github.com/Queuevius/Needpedia2/tree/master/app/views/posts)
 
+### Idea post:
+ (December 2022)Idea post would looks different from now on and has more features than the rest of the Post types.
+The file for the view of idea post can be found here [_idea_post.html.erb](https://github.com/Queuevius/Needpedia/blob/master/app/views/posts/_idea_post.html.erb). 
+Idea posts has more features and are listed as below:
+
+* UI is different from normal posts, file: [_idea_post.html.erb](https://github.com/Queuevius/Needpedia/blob/master/app/views/posts/_idea_post.html.erb)
+* for images there is a separate carousal introduced, file: [_idea_post.html.erb](https://github.com/Queuevius/Needpedia/blob/master/app/views/posts/_idea_post.html.erb)
+* Resource tags has a separate area and also these tags can be updated.
+* Objectives: The idea behind "Objectives" is that experts on their own layers will come up with objectives for the community, which they can post on the public layer. The files for it is here. [objective.rb](https://github.com/Queuevius/Needpedia/blob/master/app/models/objective.rb), related views folder: [objectives](https://github.com/Queuevius/Needpedia/tree/master/app/views/objectives) and controller [objectives_controller.rb](https://github.com/Queuevius/Needpedia/blob/master/app/controllers/objectives_controller.rb)
+* Interested Users: represents if someone's interested in being a part of a project. Related files:
+model: [interested_user.rb](https://github.com/Queuevius/Needpedia/blob/master/app/models/interested_user.rb), views folder: [interested_users](https://github.com/Queuevius/Needpedia/tree/master/app/views/interested_users) and controller: [interested_users_controller.rb](https://github.com/Queuevius/Needpedia/blob/master/app/controllers/interested_users_controller.rb)
+* Related contents: on this area users would be commenting with related content. Related files:
+model: [related_content.rb](https://github.com/Queuevius/Needpedia/blob/master/app/models/related_content.rb), views folder: [related_contents](https://github.com/Queuevius/Needpedia/tree/master/app/views/related_contents) and controller: [related_contents_controller.rb](https://github.com/Queuevius/Needpedia/blob/master/app/controllers/related_contents_controller.rb)
+* comments has also now a separate section on idea posts
 
 ##  \
 Module 5: User Accounts
