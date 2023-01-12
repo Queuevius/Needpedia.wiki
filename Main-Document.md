@@ -3,7 +3,6 @@
 
 
 ## Module 1: Homepage
-
 The home page of needpedia contains a search for posts and users, an intro video and a "how to section".
 The template file can be found [here](https://github.com/Queuevius/Needpedia2/blob/master/app/views/home/index.html.erb) and its controller action is [here](https://github.com/Queuevius/Needpedia2/blob/master/app/controllers/home_controller.rb#L3)
 
@@ -16,11 +15,11 @@ The _model_ for videos is [home_video.rb](https://github.com/Queuevius/Needpedia
 The _model_ for “How To” is [how_to.rb](https://github.com/Queuevius/Needpedia2/blob/master/app/models/how_to.rb) \
 There are two fields _question_ and _answer _containing the text for question and answer. Both question and answer also can have an image attached.
 3. **Search:**
-
     For search the [ransack](https://github.com/activerecord-hackery/ransack) gem is used. The search form is submitted to [search_result](https://github.com/Queuevius/Needpedia2/blob/master/app/controllers/posts_controller.rb#L178) action. The template for the search on Homepage is[ _search.html.erb](https://github.com/Queuevius/Needpedia2/blob/master/app/views/home/_search.html.erb). \
 The search function would find both the posts and users based on the provided query parameters. Service classes are used to lift the heavy weight of finding records in DB. for users filtering [user_search_service.rb](https://github.com/Queuevius/Needpedia2/blob/master/app/services/user_search_service.rb) and for filtering posts records the [post_search_service.rb](https://github.com/Queuevius/Needpedia2/blob/master/app/services/post_search_service.rb) is used. \
 
-
+4. **Image buttons (on home page for new posts):** \
+The images for image buttons are saved in Database, so if in future needs to be changed just need to create a record or update the existing from Admin dashboard.
 
 
 ## Module 2: Nav Bar
@@ -34,23 +33,20 @@ For search the [ransack](https://github.com/activerecord-hackery/ransack) gem is
 The search function would find both the posts and users based on the provided query parameters. Service classes are used to lift the heavy weight of finding records in DB. for users filtering [user_search_service.rb](https://github.com/Queuevius/Needpedia2/blob/master/app/services/user_search_service.rb) and for filtering posts records the [post_search_service.rb](https://github.com/Queuevius/Needpedia2/blob/master/app/services/post_search_service.rb) is used.
 
 
-## Module 4: Wiki Posts (Subject, Problem, Idea, and Proposal)
+## Module 4: Wiki Posts
 
 Posts are the fundamental part of Needpedia, there are 4 primary types of post and 2 secondary types of posts. The Primary post are:
 
+* Subject (or Area)
+* Problem
+* Idea
+* Quick Share
 
-
-1. Subject (or Area)
-2. Problem
-3. Proposal
-4. Idea
 
 The secondary types are:
 
-
-
-1. Social media
-2. Layer
+* Social media
+* Layer
 
 There is only one database table used for all types of posts, for differentiating different types, a field named post_type is used, which must be populated with the post type (Area/Problem/Proposal/Idea/Layer/Social Media). All the types are managed in the [post.rb ](https://github.com/Queuevius/Needpedia2/blob/master/app/models/post.rb)model.
 
@@ -71,7 +67,8 @@ For [Any post-Layer](https://github.com/Queuevius/Needpedia2/blob/master/app/mod
 There are also Private posts and Curated posts, Private posts are as its name explains are private and only people given the access can view these posts, while curated posts are the ones where only people given access can edit. Its related code is [here](https://github.com/Queuevius/Needpedia2/blob/master/app/models/post.rb#L61:L65).
 
 Further, posts can have many [likes](https://github.com/Queuevius/Needpedia2/blob/master/app/models/like.rb), [flags](https://github.com/Queuevius/Needpedia2/blob/master/app/models/flag.rb), [shares](https://github.com/Queuevius/Needpedia2/blob/master/app/models/share.rb), [comments](https://github.com/Queuevius/Needpedia2/blob/master/app/models/comment.rb), [ratings](https://github.com/Queuevius/Needpedia2/blob/master/app/models/rating.rb) \
- \
+
+
 Here is the link for the [post_controller.rb](https://github.com/Queuevius/Needpedia2/blob/master/app/controllers/posts_controller.rb) and its related views can be found [here](https://github.com/Queuevius/Needpedia2/tree/master/app/views/posts)
 
 ### Idea post:
@@ -89,7 +86,9 @@ model: [interested_user.rb](https://github.com/Queuevius/Needpedia/blob/master/a
 model: [related_content.rb](https://github.com/Queuevius/Needpedia/blob/master/app/models/related_content.rb), views folder: [related_contents](https://github.com/Queuevius/Needpedia/tree/master/app/views/related_contents) and controller: [related_contents_controller.rb](https://github.com/Queuevius/Needpedia/blob/master/app/controllers/related_contents_controller.rb)
 * comments has also now a separate section on idea posts
 
-##  \
+### Quick share post:
+ (January 2023) Quick share posts are quick Idea post and would look more like Idea post but it DOES NOT have parent problem and subject posts and also it does not have the functions like private/curated and geomaxxing.
+
 Module 5: User Accounts
 
 The model for users is [user.rb](https://github.com/Queuevius/Needpedia2/blob/master/app/models/user.rb). We use the [devise](https://github.com/heartcombo/devise) gem for authentication. Any profile info is saved on this table.
