@@ -1,9 +1,10 @@
-NEEDPEDIA CAPABILITIES 1.1
+NEEDPEDIA CAPABILITIES 2.0
 
-Version 1.1 — 14 September 2026
-Changes from 1.0: corrections from the Nexus thread's read-only survey of the
-live database and repo (2026-09-08), independently re-verified against the code.
-Affects sections 7, 10, 11, 12, 13, 15, and the site-wide context below.
+Version 2.0 — 2 October 2026
+Changes from 1.1: new section 17, every admin and master admin page described
+section by section by Tony, with notes checked against the code. Section 12
+points to it. Section 7.4 updated: the AI conversation reader is now in the
+live master admin menu. Section 16 retitled.
 Maintained by: Tony Brasher, Needpedia
 Canonical copies: nexus.needpedia.org and github.com/Queuevius/Needpedia/wiki
 
@@ -442,9 +443,9 @@ that is settled.
   them in the preceding week, most recent 2026-09-03. So the assistants HAVE
   been used, barely, and all of it is readable.
   An admin page for reading those conversations — with search by text or email,
-  filters by assistant and date, and full transcripts — is finished and already
-  linked in the admin navigation, but EXISTS ONLY ON STAGING because the live
-  site hasn't been deployed.
+  filters by assistant and date, and full transcripts — is linked in the master
+  admin menu on needpedia.org as of 2 October 2026 (AI Conversations). See
+  section 17.
   The assistant is told when it is someone's first ever conversation, so a
   one-time notice (for example, telling people their conversations are recorded)
   needs wording written, not software built.
@@ -573,6 +574,8 @@ Status: convention today. Enforcement PLANNED.
 12. RUNNING THE SITE
 ================================================================
 
+  Every admin and master admin page, section by section: see section 17.
+
   Admin and master admin — two permission tiers. WORKING
   Freeze accounts — stops all sign-ins and sign-ups. WORKING
   Freeze posting — stops all post creation and editing. WORKING
@@ -695,7 +698,7 @@ Anyone updating those documents should fix these.
 
 
 ================================================================
-16. WHAT VERSION 1.1 NEEDS
+16. WHAT THE NEXT VERSION NEEDS
 ================================================================
 
   - The handful of UNTESTED entries checked against production: Lotte's
@@ -714,6 +717,140 @@ Anyone updating those documents should fix these.
     needpedia.org."
   - A companion repo map — where each feature lives in the codebase — kept as a
     separate document so this one stays readable by non-developers.
+
+
+================================================================
+17. ADMIN AND MASTER ADMIN, SECTION BY SECTION
+================================================================
+
+  Written by Tony Brasher, 2 October 2026.
+  Each entry gives the section's current menu name, then its proposed new name,
+  then Tony's description. The new names are not in the code yet, so both are
+  listed until the renaming is merged.
+  Lines starting "Code note:" were added from reading the code (commit 26563af,
+  11 September 2026). They are not Tony's words.
+  Master admin: https://needpedia.org/master_admin
+  Admin: https://needpedia.org/admin
+
+
+MASTER ADMIN
+
+AI Conversations → AI Chat Transcripts. Search by words, email, or name, and filter by assistant and date. Clicking a person or guest opens all their AI conversations on one page.
+
+Ai Prompts → AI KBs. Saved in versions, with a button to switch a version on.
+  Code note: switching a version on switches the previous one off.
+
+Admin Histories → Admin Activity Log. Who did what, to which item, from which internet address. It only covers actions taken in /admin; nothing done in /master_admin is logged.
+  Code note: it also records every time an admin opens a person's profile from /admin.
+
+Preformatted Messages → New Post Starter Text. Text that fills the editor automatically when someone starts a post. It's tied to a post type, but the code only uses the one for ideas.
+
+How Tos → How-To Entries. Question and answer pairs that display in the how-to section on Needpedia's homepage.
+
+Impacts → Contributor Badges. A badge and description given to a person. It shows on their profile and on /impacts. This section has not been developed yet.
+
+Questions → Edit Signup Questionnaire. This lets you edit questions inside the signup questionnaire. This feature was used to screen applicants but may be out of order.
+
+Questionnaires → Signup Approval Gate. Only the first questionnaire is ever used. Its "active" checkbox decides whether newcomers wait for approval. Unticking it makes confirmation emails go out automatically again. The bot check still runs either way, (we were seeing a ton of bots), but the nonsense-answer filter would stop, (the bots gave us gibberish answers which made this feature very effective at weeding them out).
+  Code note: "first" means the questionnaire that was created first. Making a new questionnaire changes nothing while the first one still exists.
+
+Faqs → FAQs. Question and answer pairs users can see in /faq section.
+
+Home Videos → Homepage Video Updater. This lets you choose what video shows up on Needpedia's homepage.
+
+Admin Notifications → Homepage Messages. Messages on the homepage aimed at one of three audiences: everyone, newcomers, or logged-out visitors.
+
+Admin Notices → Editable Site Text. Named blocks of text you can edit without code. Only one is in use: the message shown next to two-factor setup. I have no idea why we set this up or what how it currently works. It's possible some of this code came from a previous project and is purely vestigial.
+  Code note: the block in use is the one named OTP_message.
+
+Announcements → Site Announcements. Each has a title, description, type (new, fix, or update), and publish date.
+
+Answers → Newcomer Answers & Approval. Lets you see what each newcomer wrote. The approve button marks the person approved and sends their confirmation email. There's also delete-selected and delete-everything. This feature lets you screen who gets to create an account.
+
+Comments: Lets you see all comments. Not currently functional.
+
+Connections: Lets you see which users are friends. This will help with analystics and detecting bot activity.
+
+Deletions → Post Deletion Request Log. Written automatically every time a post is deleted: who deleted it and what went with it, such as child posts and layers. It's a record, and possibly a request queue. It's unclear if it deletes child posts. The idea is we want it to be hard for someone to destroy someone else's posts.
+  Code note: it is only a record, written at the moment of deletion. Deleting hides a post rather than erasing it, and it can be restored from /admin Posts → Deleted Posts. Child posts are hidden too: deleting a Subject hides its Problems, their Ideas, and all their layers; deleting a Problem hides its Ideas and their layers; deleting an Idea hides its layers. Not yet checked: who is allowed to delete someone else's post.
+
+Feedbacks → Feedback Survey Submissions. Who filled in the survey. Unsure if still functional as AI concluded: "I found no admin page anywhere for writing the survey's questions."
+  Code note: if no survey questions exist, the survey page shows up empty.
+
+Flags → Flagged Content. Shows you stuff that's been flagged
+
+Gigs → Time Bank Gigs. Needpedia has a time bank that should help people help each other, and to ask for help.
+
+Guests → Logged-Out Visitor Count. One record per internet address of anyone using the site without logging in, mainly for counting their AI messages. It also includes one built-in "guest" that stands for Adele's public inbox.
+
+Notifications → All User Notifications.
+
+Posts → All Posts. Its private-posts link actually sends you to the Admin version.
+
+Post Tokens → Note, Question, & Debate Tokens. Let's you see what tokens people have posted so far.
+
+Settings → Emergency Switches. Holds exactly three things: stop all sign-ins and sign-ups, stop all posting, and the nuclear note with its on switch. (replaces the site with a message of your choosing. Shouldn't delete DB or anything like that. This tool is ideal for automated DMCA bot attacks)
+  Code note: the nuclear note only shows when its switch is on AND the message isn't empty. It deletes nothing. The admin pages keep working while it's on, so it can be switched back off.
+
+Token Ans Debates → Debate Replies. It is unclear what this section was for.
+  Code note: it lists every reply left on debate tokens, each marked for, against, or neutral.
+
+Tutorials → Tutorial Mode. These are basically Page Pop-Up Guides. Each has the page it appears on, the text it shows users, and a show/hide switch.
+
+User Assistant Documents → AI Reference PDFs. Each has a title, description, and change notes. *This section is old, we now use [Ai Prompts → AI KBs] to upload new KBs for AI.
+
+User Gigs → Gig Accepters. Lets you see who took which time gig. (This feature is easy to abuse)
+
+Users → People & Accounts. Every account. It has a "not yet confirmed" view (the Newcomers list), a resend-confirmation button, and bulk delete, (good for bots). A person's page shows the admin log entries about them. *This section lets you see conversations they have while logged in. This can be a powerful tool for supporting people and improving how your community does things but you also need to make sure people know their AI convos are being saved and aren't private. Always design around consent and safety.
+  Code note: a person's page also has the "Login As User" button (see the additional notes below) and an "AI Chat History" button. The people list has a "Remaining Tokens" column: how many AI messages each person has left.
+
+Webhook Configurations → (no description yet)
+  Code note: the outgoing version. Each entry is a web address that gets a message every time a post is created, with a secret, an on switch, and an expiry date.
+
+Webhooks → Incoming Post Address On/Off. A switch for the address other apps can send to in order to create a post. The goal is to make global networks of Needpedia instances that back each other up so that no one gov or billionaire can shut this movement down. Fortunately you have AI to help you and all this tech is literally built around the creation of a solution engine.
+
+
+ADMIN
+
+Blocked Ips. Internet addresses that are blocked from signing in. An address gets added automatically after more than ten failed login attempts. Each one has an unblock button.
+
+Button Images → Homepage Button Images. This lets you update the pictures on the two big homepage buttons, "Quick post" and "Archive post."
+
+Email Templates → Site->User Email Templates. The wording of five emails the site sends automatically: confirm your account, reset your password, unlock your account, your email was changed, and your password was changed. I'm unsure if you can still make all 5 types.
+  Code note: all five still work. Each is found by the exact name typed into its Name box: confirmation_instructions, reset_password_instructions, unlock_instructions, email_changed, password_change. If no template exists under one of those names, the site sends its built-in plain wording instead. For email_changed, only the subject line can be customized; the body always uses the built-in wording.
+
+Banned Terms. The list of words that posts are checked against.
+
+Posts. *Similar to the feature by a similar name in master admin, but with two extra buttons:
+-"Deleted Posts" shows everything that's been deleted, and each one has a Restore button.
+-"Upload" takes a spreadsheet (CSV file) and creates many posts at once. It files each row under a Subject and Problem by matching their titles.
+Master admin's private-posts link also lands on this page.
+
+Users. *Different from master admin's version in several ways:
+Extra: a "User History" button that shows everything the person has done on the site, which you can narrow to a date range.
+Extra: a notes box for writing a private admin note about the person.
+Missing: the "AI Chat History" button.
+Missing: the "Login As User" button. It's switched off here but live in master admin.
+Opening someone's profile from here gets written to the activity log.
+
+Deletion Requests. People asking for an old version of a post to be erased. Each request has a Destroy button that erases that version.
+
+Post Versions. Every saved edit of every wiki post. In case anyone decides to try vandalizing posts, users can simply 'revert to previous' to undo any damage. It will also be interesting seeing how pages evolve over time.
+
+Groups. Group accounts: their name, logo, members, and owner. Groups are where task cards are located, which are central to actual workflows for not just users, but the volunteers who will hopefully be helping you too. You can list all your tasks in dedicated groups then have AI assist people in organizing more easily and more effectively.
+
+Code note: sections with the same name in both places that aren't described separately above (Post Tokens, Token Ans Debates, Connections, User Gigs, Flags, Comments, Gigs, Answers, Notifications, Feedbacks, Deletions) work the same in /admin as in master admin, except that everything done in /admin is written to the Admin Activity Log.
+
+
+ADDITIONAL NOTES BETWEEN THE TWO SECTIONS
+
+Invitations. Invitations sent for people to join groups. *We need to make a URL / linkable version of this to help people invite others to help them more easily.
+  Code note: separate from this, the code has an email invitation to join Needpedia itself; a person's admin page shows who invited them. That email's wording isn't in Email Templates.
+
+Users → "Login As User" button. It lets a master admin sign in as that person and see the site exactly as they do, and it isn't logged. *Which needs to change, this is a work in progress. Even the actions of master_admins should be logged. Or should I say *Especially*.
+
+Flags → Flagged Content. On both admin and master_admin this section has an option to delete the reported item itself, not just the report.
+
 
 
 Needpedia is an open-source nonprofit civic collaboration platform, fiscally
