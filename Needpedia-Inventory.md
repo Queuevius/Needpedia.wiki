@@ -6,7 +6,9 @@ rebuild instructions are. Part of the project seed: a public package
 anyone can unpack, with an AI's help, to run their own independent
 version of all of this.
 
-Edition 1, 1 October 2026. Written by the JOHN thread with Tony Brasher.
+Edition 2, 1 October 2026. Written by the JOHN thread with Tony Brasher.
+New in edition 2: you can use any AI setup (section 9); how to switch
+Florence and Lotte to another AI service (sections 2 and 3).
 Canonical copies:
 https://nexus.needpedia.org/needpedia-inventory.txt
 https://github.com/Queuevius/Needpedia/wiki/Needpedia-Inventory
@@ -66,9 +68,12 @@ after librarians who resisted fascism.
 - Needs: a Vercel account (or other hosting), an OpenRouter account.
 - AI: OpenRouter, checked in the code 1 October 2026. It uses OpenAI's
   free software toolkit pointed at OpenRouter's address with an
-  OpenRouter key, so it needs no OpenAI account. The "OpenAI" in its
-  GitHub description is left over from the starter kit it was copied
-  from.
+  OpenRouter key, so it needs no OpenAI account.
+- To switch her to another AI service: change three settings, the
+  service's address (OPENROUTER_BASE_URL), its key (OPENROUTER_API_KEY)
+  and the model (OPENROUTER_MODEL). No code change.
+- Her project's front page (README) lists every setting she reads and
+  what it does. Rewritten 1 October 2026 to match the code.
 - Rebuild instructions: not written yet.
 - Status: live. Last updated 20 August 2026, when conversation saving
   was added.
@@ -85,8 +90,11 @@ after librarians who resisted fascism.
 - Needs: a Vercel account (or other hosting), an OpenRouter account.
 - AI: OpenRouter, checked in the code 1 October 2026, with a setting
   for a full model and one for a cheaper "eco" model. No OpenAI account
-  needed; the "OpenAI" in its GitHub description is left over from the
-  starter kit.
+  needed.
+- To switch her to another AI service: her service's address is written
+  into her code, in app/api/chat/route.ts
+  (baseURL: 'https://openrouter.ai/api/v1'). Change that one line, then
+  her key (OPENROUTER_API_KEY) and model settings.
 - Rebuild instructions: not written yet.
 - Status: live. Last updated 20 August 2026.
 - Unchecked: same as Florence.
@@ -176,8 +184,11 @@ after librarians who resisted fascism.
   1 October 2026.
 - Recommended model: DeepSeek V4 v0813. Very cheap, and it can run on
   European servers that protect user data.
-- It may be possible to leave OpenRouter out and connect to a model
-  directly. Not tried yet.
+- You can use a different AI setup. Any AI service that accepts the
+  same kind of messages works: another provider, a model's own maker,
+  or a model running on your own computer. Florence switches by
+  changing settings; Lotte by changing one line of code (sections 2
+  and 3). Leaving OpenRouter out this way has not been tried yet.
 
 ## 10. Domain names
 
