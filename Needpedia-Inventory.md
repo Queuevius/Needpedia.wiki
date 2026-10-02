@@ -6,9 +6,9 @@ rebuild instructions are. Part of the project seed: a public package
 anyone can unpack, with an AI's help, to run their own independent
 version of all of this.
 
-Edition 3, 1 October 2026. Written by the JOHN thread with Tony Brasher.
-New in edition 3: the assistants' knowledge bases (section 9); a note
-in the contacts (section 17).
+Edition 4, 1 October 2026. Written by the JOHN thread with Tony Brasher.
+New in edition 4: Needpedia's money links (section 11) and what to
+replace in the assistants' knowledge bases (section 15).
 Canonical copies:
 https://nexus.needpedia.org/needpedia-inventory.txt
 https://github.com/Queuevius/Needpedia/wiki/Needpedia-Inventory
@@ -220,7 +220,11 @@ code.
 - Nonprofit records (articles of incorporation, bylaws, board,
   conflict-of-interest policy):
   https://nexus.needpedia.org/Articles/Nonprofit%20Documents%20for%20Needpedia/
-- Fiscal sponsor: The Know Agenda Foundation.
+- Fiscal sponsor: The Know Agenda Foundation. Tax-deductible
+  donations go through its donation portal:
+  https://www.powr.io/checkout_screen?unique_label=c180d20e_1753127961
+- Patreon: https://patreon.com/cw/Needpedia
+- Using Needpedia is free.
 
 ## 12. Documents copied into the seed
 
@@ -258,6 +262,11 @@ Whole systems no longer in use, kept so nothing is lost:
 
 - Whoever sprouts the seed will have to edit their "about us" section
   too.
+- The assistants' knowledge bases in the seed are Needpedia's, left as
+  they are. They name Needpedia's Patreon, its fiscal sponsor's
+  donation portal, and Needpedia's email addresses (Needpedia@gmail.com,
+  VC@Needpedia.org). Put your own money links and contact addresses in
+  your copies, or take them out.
 - The contacts below are Needpedia's people, not yours.
 
 ## 16. Other copies of the seed
