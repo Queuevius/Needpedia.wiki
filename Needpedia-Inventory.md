@@ -6,9 +6,9 @@ rebuild instructions are. Part of the project seed: a public package
 anyone can unpack, with an AI's help, to run their own independent
 version of all of this.
 
-Edition 2, 1 October 2026. Written by the JOHN thread with Tony Brasher.
-New in edition 2: you can use any AI setup (section 9); how to switch
-Florence and Lotte to another AI service (sections 2 and 3).
+Edition 3, 1 October 2026. Written by the JOHN thread with Tony Brasher.
+New in edition 3: the assistants' knowledge bases (section 9); a note
+in the contacts (section 17).
 Canonical copies:
 https://nexus.needpedia.org/needpedia-inventory.txt
 https://github.com/Queuevius/Needpedia/wiki/Needpedia-Inventory
@@ -190,6 +190,22 @@ after librarians who resisted fascism.
   changing settings; Lotte by changing one line of code (sections 2
   and 3). Leaving OpenRouter out this way has not been tried yet.
 
+Knowledge bases (KBs): each assistant's instructions and background
+knowledge, written in plain language. They are not in the assistants'
+code.
+- Florence and Lotte: stored in needpedia.org's database, written and
+  saved in versions on the master admin page "Ai Prompts" (proposed new
+  name "AI KBs"). Each time someone talks to her, Florence asks the site
+  for the version that is switched on, at
+  /api/v1/ai_prompt?ai_type=Florence&token=(the prompt token).
+- Adele: her main instruction sheet is stored in Upstash (an online
+  storage service the email page uses) and edited on the email page's
+  "Update KB" page, logged in as admin. A short set of built-in
+  instructions also sits in her code (src/lib/ai.ts).
+- In the seed: copies of all three, version 2.2, dated 24 and 25 July
+  2026, taken from Tony's saved files. The live versions may have been
+  changed since then.
+
 ## 10. Domain names
 
 - needpedia.org and nexus.needpedia.org. Needpedia's are registered
@@ -209,7 +225,8 @@ after librarians who resisted fascism.
 ## 12. Documents copied into the seed
 
 Copied in as files, not links, so an AI unpacking the seed can read
-them even if these addresses stop working:
+them even if these addresses stop working. Also copied in: the three
+assistants' knowledge bases (section 9).
 - The reference articles: https://nexus.needpedia.org/articles/index.txt
 - The botskill posts: https://nexus.needpedia.org/botskills/index.txt
 - The glossary: https://nexus.needpedia.org/articles/glossary.html
@@ -250,7 +267,8 @@ them before starting from scratch.
 
 ## 17. Contacts
 
-In case any of us are still around and available:
+In case any of us are still around and available. If we're still
+around, we might have all kinds of useful updates to share.
 - Designer and founder: Tony Brasher, anthonydunn97202@gmail.com
 - Lead Dev: Murtaza (GitHub: murtazazarkhwan), murtazazarkhwan@gmail.com
   He built almost all of needpedia.org.
