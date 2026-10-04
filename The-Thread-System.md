@@ -6,7 +6,7 @@
 
 By Anthony (Tony) Brasher, founder of Needpedia.org  |  Anthonydunn97202@gmail.com
 
-Edition 1 (universal), 3 October 2026 
+Edition 1 (universal), 3 October 2026
 
 ## **The problem it solves**
 
@@ -16,7 +16,11 @@ The thread system fixes that by keeping the AI's memory in plain written notes t
 
 ## **The idea in one paragraph**
 
-Each area of work gets its own "thread": a series of AI conversations about one thing, such as a job search, a subject they want to learn, or a system they have to use online. Every thread keeps a short set of documents that act as its memory. At the end of each conversation, the AI writes a note for the next one called a “handoff prompt”. At the start of the next conversation, you give the AI the handoff prompt from the end of the last session, and it starts the beginning of a new one.   To help the AI in threads see information faster you can post articles online, it’s surprisingly easy to do, the only hard part was working around the fact AI system ‘cache’ info they find at URLs, so if you update something, the AI might not see it unless you alter the URL first. With powerful AI that’s merely another design challenge, one that’s already been solved with a few tricks below.  One of the most important things to post is how you want AI to work with you, the thread system user. I created a custom “botskill post” for my own ideal workflow, you’re welcome to check mine out. It has some very handy details, and will probably only continue to grow. The user instruction page tells every AI how to work with the person it is helping, and that includes notes about the thread system and reference sheets to various posts AI could potentially use, (your “botskill posts”). I have articles for my nonprofit posted too in case there’s anything a human might also want to see, but there’s a ton of things you want AI to do and you can add it all in posts that are each short enough that they don’t eat up your AIs tokens, or trigger context rot, while still having as much information posted as you want. You just have to break everything down into short relevant posts. Nothing depends on anyone remembering anything.
+Each area of work gets its own "thread": a series of AI conversations about one thing, such as a job search, a subject they want to learn, or a system they have to use online. Every thread keeps a short set of documents that act as its memory. At the end of each conversation, the AI writes a note for the next one called a “handoff prompt”. At the start of the next conversation, you give the AI the handoff prompt from the end of the last session, and it starts the beginning of a new one. 
+
+To help the AI in threads see information faster you can post articles online, it’s surprisingly easy to do, the only hard part was working around the fact AI system ‘cache’ info they find at URLs, so if you update something, the AI might not see it unless you alter the URL first. With powerful AI that’s merely another design challenge, one that’s already been solved with a few tricks below.
+
+One of the most important things to post is how you want AI to work with you, the thread system user. I created a custom “botskill post” for my own ideal workflow, you’re welcome to check mine out. It has some very handy details, and will probably only continue to grow. The user instruction page tells every AI how to work with the person it is helping, and that includes notes about the thread system and reference sheets to various posts AI could potentially use, (your “botskill posts”). I have articles for my nonprofit posted too in case there’s anything a human might also want to see, but there’s a ton of things you want AI to do and you can add it all in posts that are each short enough that they don’t eat up your AIs tokens, or trigger context rot, while still having as much information posted as you want. You just have to break everything down into short relevant posts. Nothing depends on anyone remembering anything.
 
 ## **The pieces, in plain words**
 
@@ -103,7 +107,9 @@ https://needpedia.org
 
 Needpedia is a humanitarian project, not a business; we firmly believe that often the solutions to our problems already exist, and that by creating an archive for all of them, we make it possible to showcase the best ideas on Earth. Which then enables others to rally around them. We're looking for more people if anyone's interested: Info@Needpedia.org
 
-I'd be glad to walk through any of it, or help set up a first thread. *Thank you for reading.        \*****Notes on g****etting around caching (this is the "few tricks below" I promised above)*
+I'd be glad to walk through any of it, or help set up a first thread. *Thank you for reading.*
+
+*\*****Notes on g****etting around caching (this is the "few tricks below" I promised above)*
 
 AI tools save a copy of a web page the first time they open it, and for a while they hand back that saved copy instead of looking again. That keeps things fast, but if you just updated a post, the AI may read yesterday's version and never know. Four tricks get around it:
 
@@ -115,7 +121,11 @@ One address per post, always the newest edition. Before a post is updated, the o
 
 The backup plan. If an AI still sees an old copy, or can't open web pages at all, the user prints the page in the terminal with one typed line and pastes it into the chat.
 
- ***\*Also note that:*** *The computer hosting botskills and other stuff for you, can also run ‘tool programs’ for AIs and users that might help. We're still in the early days of developing the thread system. But with the ability for AIs to trigger events simply by visiting a super specific URL, (which is already possible with existing tools), we could theoretically create "tools" that respond to those triggers by processing information and posting it on a predictable URL that the AIs can also read. That enables AI to trigger tools and take action without any new API keys at all. I just haven't had time to set it up yet.    This document is kept in two places. If you update one, please update the other too:*
+***\*Also note that:***
+
+*The computer hosting botskills and other stuff for you, can also run ‘tool programs’ for AIs and users that might help. We're still in the early days of developing the thread system. But with the ability for AIs to trigger events simply by visiting a super specific URL, (which is already possible with existing tools), we could theoretically create "tools" that respond to those triggers by processing information and posting it on a predictable URL that the AIs can also read. That enables AI to trigger tools and take action without any new API keys at all. I just haven't had time to set it up yet.*
+
+*This document is kept in two places. If you update one, please update the other too:*
 
 https://nexus.needpedia.org/thread-system.html
 
