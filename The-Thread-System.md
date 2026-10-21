@@ -101,6 +101,14 @@ https://nexus.needpedia.org/jobsearch/to-apply.txt
 
 https://nexus.needpedia.org/jobsearch/searchlog.txt
 
+**BotCouncil 2.0: the chat window the threads live in**
+
+https://github.com/Queuevius/BotCouncil-2.0
+
+**Autobots: AI workers that code and use a browser on their own, with measured results**
+
+https://github.com/Queuevius/BotCouncil-Autobots
+
 **Needpedia, the nonprofit platform this grew out of**
 
 https://needpedia.org
